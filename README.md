@@ -84,6 +84,8 @@ Tesla（INFOZ 2026.26.200.11）的 SR（自动驾驶可视化 BEV）显示补丁
   - `lane_smooth.c` — 车道平滑渲染逻辑与渲染 hook（绘制帧、权重、侧线、ego、金线）
   - `native.py` / `smooth.py` — ELF 注入与代码编译
   - `test_smooth.c` / `tests/` — 离线函数测试与 QEMU 测试
+- `deploy/` — 车机部署脚本（`apply.sh` / `keepalive.sh` / `rollback.sh`）
+  - `keepalive.sh` 兼容 MCU2 车型模型管理器：选中自定义模型（`apviz-models/data/state/state.json` 的 `active` 非空，或挂载了 `data/packs/` 下的模型包）时自动让路，不覆盖模型包；切回原厂模型时自动恢复 lane-smooth 挂载。
 - `SHA256SUMS.txt` — 产物校验
 
 ## 关键校验值
